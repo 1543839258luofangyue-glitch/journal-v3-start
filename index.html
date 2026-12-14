@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1016">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-title" content="交易日志 V3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nXTXQ5d0ZTR/jWlz0OUvBN8/mT2njAGVBisLmMmIIgk=' 'sha256-zDjYxHAydJqLKi4Ft8l1ZslTUTq7k6oGRKpXr6AnkD0='; img-src 'self' data: blob:; style-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>交易日志 V3</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style id="gateCSS">
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#0b1016;color:#edf3f7;color-scheme:dark}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+#gate{min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-items:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 5%,#11272760,transparent 60%);padding:max(32px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+#gate .card{width:min(100%,420px);padding:36px 32px 30px;border:1px solid #263540;background:#121a22;border-radius:22px;box-shadow:0 16px 64px #0003;min-width:0}
+#gate .brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+#gate .brand img{width:48px;height:48px;border-radius:14px;border:1px solid #34544c}
+#gate h1{font-size:24px;letter-spacing:1px;font-weight:650;line-height:1.25;margin:0}
+#gate .version{display:inline-block;padding:2px 7px;background:#182e2b;color:#8ce8ce;border:1px solid #315049;border-radius:6px;font:600 13px/1.4 ui-monospace,monospace}
+p{margin:0}button,input,a{font:inherit}
+button,summary,a{cursor:pointer;touch-action:manipulation}
+button,a,summary{color:#8ce8ce;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none}
+input,button,a,summary{outline-offset:4px;outline-color:#68e5c4}
+#entryTitle{color:#cbd6df;font-size:15px;margin:0 0 21px}
+#pin{background:#102923;border:1px solid #26463f;padding:13px 14px;border-radius:12px;font-size:14px;margin:0 0 22px;line-height:1.62;color:#c2d4d2}
+#pin strong{display:block;color:#92ead5;font-size:14px;margin-bottom:3px}
+#pinBtn{display:inline-block;text-align:left;font-size:14px;padding:6px 0 0}
+#gate .line{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#gate label{font-weight:550;font-size:15px}
+#gate .field{width:100%;height:50px;border-radius:11px;border:1px solid #354453;color:#e9f1f9;background:#0c131b;padding:0 14px;letter-spacing:1px;outline:none;font-size:16px;appearance:none}
+#gate .field:focus{border-color:#65dbbd;box-shadow:0 0 0 3px #52cca616}
+#gate ::placeholder{color:#8699aa;letter-spacing:0;font-size:15px}
+#gate .remember{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:400;min-height:50px;color:#bbc9d4;cursor:pointer}
+#gate .remember input{flex:none;margin:0;accent-color:#5be1bf;width:18px;height:18px}
+#gate .open{min-height:49px;background:#57e0bd;color:#06261f;border-radius:11px;padding:10px;width:100%;font-weight:650;display:flex;align-items:center;justify-content:center;gap:9px}
+#gate .open:hover{background:#73ebcc}
+#gate .open:disabled{opacity:.72;cursor:progress}
+#gate svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+#why{font-size:14px;line-height:1.6;color:#ffc296;margin:0 0 15px;overflow-wrap:anywhere}
+#why:empty{display:none}
+#gate .guide{margin-top:20px;border-top:1px solid #293640;padding-top:10px;color:#b3c5d4;font-size:14px}
+#gate .guide summary{line-height:2.5;list-style:none;display:flex;justify-content:space-between;align-items:center;padding-block:3px}
+#gate .guide summary::-webkit-details-marker{display:none}
+#gate .guide[open] svg{transform:rotate(180deg)}
+#gate ol{margin:4px 0 8px;padding-left:20px}
+#gate li{padding:0 0 8px 2px}
+#gate li::marker{color:#8ce8ce}
+#gate b{color:#e1e9f2;font-weight:550}
+#gate .external{display:inline-flex;justify-content:center;text-decoration:none;background:#19362f;color:#97efd6;border:1px solid #335c51;padding:10px 12px;font-size:15px;font-weight:550;border-radius:10px;width:100%;min-height:44px}
+#gate .external:hover{background:#21483d}
+#gate .privacy{color:#94a8ba;font-size:13px;display:flex;gap:7px;align-items:flex-start;margin-top:12px}
+#gate .privacy svg{width:15px;height:15px;flex-shrink:0;margin-top:3px}
+#loading{color:#b5c8d6;display:flex;gap:12px;align-items:center;font-size:15px}
+#loading:before{content:'';width:15px;height:15px;border-radius:50%;border:2px solid #31443f;border-top-color:#81e3cc;animation:load 900ms linear infinite}
+@keyframes load{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loading:before{animation:none}}
+@media(max-width:520px){
+ #gate{padding-inline:25px;align-items:center}
+ #gate .card{padding:6px 0 12px;border:none;box-shadow:none;background:transparent}
+ #gate .brand{margin-bottom:20px}
+ #gate .field{background:#111922}
+ #gate .open{min-height:51px}
+ #gate .guide summary{min-height:47px}
+}
+@media(max-height:680px){#gate{padding-block:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-bottom))}}
+@media(max-width:342px){#gate{padding-inline:18px}#gate h1{font-size:22px}#gate .brand{gap:10px}}
+</style>
+</head>
+<body>
+<main id="gate">
+<section class="card">
+ <div class="brand"><img alt="" src="./icon-192.png" width="48" height="48"><h1>交易日志</h1><span class="version">V3</span></div>
+ <div id="loading" role="status">正在打开…</div>
+ <noscript>请在 Safari 或 Chrome 中打开，并允许网页运行 JavaScript。</noscript>
+ <div id="gateForm" hidden>
+  <div id="pin" hidden><strong>先把图标放到手机桌面</strong><p id="pinHow"></p><button type="button" id="pinBtn" hidden>添加到主屏幕</button></div>
+  <p id="entryTitle">首次使用需要一把 GitHub 密钥。</p>
+  <div class="line"><label for="secret">GitHub 密钥</label></div>
+  <input class="field" id="secret" type="password" placeholder="在这里粘贴密钥" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="none" maxlength="320" enterkeyhint="go">
+  <label for="keep" class="remember"><input type="checkbox" id="keep" checked>在我的设备上记住，下次直接打开</label>
+  <p id="why" role="alert"></p>
+  <button id="unlock" class="open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0M12 15v2"/></svg><span id="cta">打开日志</span></button>
+  <details class="guide" id="how">
+   <summary>还没有密钥？<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <ol><li>点下方按钮，在 GitHub 选择 <b>Only select repositories</b>，只勾选第三版的私有仓库。</li><li>确认 <b>Contents</b> 为 <b>Read and write</b>，点 <b>Generate token</b>。</li><li>复制新密钥，回到此页粘贴。</li></ol>
+   <a class="external" id="create" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?contents=write">去 GitHub 创建密钥</a>
+  </details>
+  <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v5c0 4.5-3.7 8.2-8 10-4.3-1.8-8-5.5-8-10V6zM8.5 12l2.5 2.5 4.5-5"/></svg><p>密钥只发给 GitHub。请勿发到聊天里。</p></div>
+ </div>
+</section>
+</main>
+<script>
+(() => {
+ 'use strict';
+ // The public site is an access screen only. No private HTML, secrets or records are bundled.
+ const PLATFORM='https://api.github.com', HOLDER=319620277, PROJECT=1496418406;
+ const FILE='8a724066fcc3cdcf4ade8c9d68bf4826e461f592', CHECKSUM='f145e5ec614d8e50e56209fb90468982204f3b2787cc6e1a897f22149a6f4b8d', TARGET='e6ae3426755ebc19c8e1f9fc602b0b5dfbd54bce6ac2c1826a3715e51ee3fe40';
+ const ui=id=>document.getElementById(id);
+ const trigger=ui('unlock'),input=ui('secret'),remember=ui('keep'),alertBox=ui('why');
+ const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+ const dbName='JournalPrivateV3_'+PROJECT;
+ const signed=buf=>crypto.subtle.digest('SHA-256',buf).then(h=>Array.from(new Uint8Array(h),v=>v.toString(16).padStart(2,'0')).join(''));
+ const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+ const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const phone=apple||/Android|Mobile/.test(navigator.userAgent);
+ let store=null,working=false,done=false,promptEvent=null;
+ const message=txt=>{alertBox.textContent=txt};
+ const login=txt=>{
+  ui('loading').hidden=true;ui('gateForm').hidden=false;
+  message(txt||'')
+ };
+ class Notice extends Error{}
+ const check=(valid,info)=>{if(!valid)throw new Notice(info||'无法确认私有仓库的身份，已停止。')};
+ function pin(){
+  if(done)return;
+  const display=!standalone()&&phone;
+  ui('pin').hidden=!display;
+  ui('pinBtn').hidden=!display||!promptEvent;
+  if(!display)return;
+  ui('entryTitle').hidden=true;
+  ui('pinHow').textContent=apple?'在 Safari 点「共享」→「添加到主屏幕」，再从新图标打开，填一次密钥。':'在 Chrome 菜单中选「添加到主屏幕」或「安装应用」，再从图标打开，填一次密钥。'
+ }
+ window.addEventListener('beforeinstallprompt',event=>{
+  if(!done&&phone){event.preventDefault();promptEvent=event;pin()}
+ });
+ window.addEventListener('appinstalled',()=>{if(!done){ui('pin').hidden=true;ui('entryTitle').hidden=false;ui('entryTitle').textContent='请从新图标打开，再填写密钥。'}});
+ ui('pinBtn').onclick=async()=>{const event=promptEvent;if(event){promptEvent=null;try{await event.prompt()}catch{}pin()}};
+ ui('create').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({
+  name:'Journal-V3-'+Array.from(crypto.getRandomValues(new Uint8Array(3)),v=>v.toString(16).padStart(2,'0')).join(''),
+  contents:'write'
+ });
+ const openStore=()=>new Promise((ok,no)=>{
+  const event=indexedDB.open(dbName,2);
+  event.onupgradeneeded=()=>{
+   const database=event.result;
+   if(!database.objectStoreNames.contains('access'))database.createObjectStore('access');
+   if(!database.objectStoreNames.contains('trades'))database.createObjectStore('trades',{keyPath:'id'})
+  };
+  event.onblocked=event.onerror=()=>no(new Notice('请关闭同一日志的其他标签，再重试。'));
+  event.onsuccess=()=>{const database=event.result;database.onversionchange=()=>database.close();ok(database)}
+ });
+ function storage(mode,run){
+  return new Promise((ok,no)=>{
+   const tx=store.transaction('access',mode);
+   const req=run(tx.objectStore('access'));
+   tx.onabort=tx.onerror=()=>no(new Notice('设备存储暂不可用，请检查浏览器的存储设置。'));
+   tx.oncomplete=()=>ok(req.result)
+  })
+ }
+ const seal=async(key,bytes)=>{
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes);
+  return {iv,ciphertext}
+ };
+ const readSealed=(key,box)=>crypto.subtle.decrypt({name:'AES-GCM',iv:box.iv},key,box.ciphertext);
+ async function api(token,path){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),30000);
+  try{
+   const r=await fetch(PLATFORM+path,{headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token},credentials:'omit',mode:'cors',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:ctrl.signal});
+   if(r.status===401)throw new Notice('密钥无效或已到期，请重新生成。');
+   if(r.status===429||r.headers.get('x-ratelimit-remaining')==='0'&&!r.ok)throw new Notice('GitHub 暂时限制了请求，请稍后重试。');
+   if(r.status===404||r.status===403)throw new Notice('这把密钥不能访问第三版。请只选第三版私有仓库，并开启 Contents 读写权限。');
+   if(!r.ok)throw new Notice('GitHub 暂时不可用，请稍后再试。');
+   return await r.json()
+  }finally{clearTimeout(timeout)}
+ }
+ async function fetchPage(token){
+  check(/^github_pat_[a-zA-Z0-9_]{30,240}$/.test(token),'请粘贴 GitHub 生成的细粒度密钥，不要输入登录密码或验证码。');
+  const account=await api(token,'/user');
+  check(account.id===HOLDER,'请使用这份日志所属的 GitHub 账号。');
+  const repo=await api(token,'/repositories/'+PROJECT);
+  check(repo.id===PROJECT&&repo.owner?.id===HOLDER&&repo.private===true&&repo.visibility==='private'&&repo.default_branch==='main'&&typeof repo.full_name==='string'&&await signed(encoder.encode(repo.full_name))===TARGET);
+  check(!repo.archived&&!repo.disabled&&repo.permissions?.push!==false,'仓库暂时无法写入，请确认 Contents 为读写权限。');
+  const file=await api(token,'/repos/'+repo.full_name+'/git/blobs/'+FILE);
+  check(file.sha===FILE&&file.encoding==='base64'&&file.size<1024*1024,'网页版本无法确认，请刷新后重试。');
+  const raw=atob(file.content),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  check(file.size===bytes.length,'网页没有下载完整，请重新打开。');
+  return {name:repo.full_name,bytes}
+ }
+ async function prepare(bytes){
+  check(await signed(bytes)===CHECKSUM,'网页校验失败，未打开。请联网后重新尝试。');
+  const parsed=new DOMParser().parseFromString(decoder.decode(bytes),'text/html');
+  const js=parsed.querySelectorAll('script'),css=parsed.querySelectorAll('style');
+  check(js.length===1&&css.length===1&&!js[0].src,'网页结构发生变化，已停止。');
+  const code=js[0].textContent;js[0].remove();
+  return {code,style:css[0].textContent,body:parsed.body}
+ }
+ // Mount only the complete, verified document in this tab. Its original CSP script digest is pinned too.
+ function mount(page,temporary){
+  input.value='';done=true;
+  if(store)store.close();
+  const css=document.createElement('style');
+  css.textContent=page.style;
+  ui('gateCSS').replaceWith(css);
+  document.body.replaceChildren(...Array.from(page.body.childNodes,n=>document.importNode(n,true)));
+  const script=document.createElement('script');script.textContent=page.code;
+  document.body.appendChild(script);
+  if(temporary){activeApi=github(temporary);savedAccess=false}
+ }
+ async function enter(token,keep){
+  const {name,bytes}=await fetchPage(token),page=await prepare(bytes);
+  if(keep){
+   check(store,'本浏览器无法记住授权。请使用普通浏览窗口，或取消勾选「记住」。');
+   try{
+    const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const auth=await seal(key,encoder.encode(token)),local=await seal(key,bytes);
+    await storage('readwrite',os=>os.put({key,...auth,local,version:CHECKSUM},name))
+   }catch{throw new Notice('浏览器未能保存授权。请检查可用空间，或取消勾选「记住」后重试。')}
+  }else if(store)await storage('readwrite',os=>os.delete(name));
+  mount(page,keep?'':token)
+ }
+ const errorText=e=>e instanceof Notice?e.message:'连接 GitHub 失败，请检查网络后重试。';
+ async function submit(){
+  if(done||working||trigger.disabled)return;
+  const code=input.value.trim();
+  if(!code){message('请先粘贴你的 GitHub 密钥。');input.focus();return}
+  working=true;message('');trigger.disabled=true;input.disabled=true;remember.disabled=true;ui('cta').textContent='正在核对…';
+  try{await enter(code,remember.checked)}
+  catch(e){if(!done){message(errorText(e));trigger.disabled=false;input.disabled=false;remember.disabled=!store;ui('cta').textContent='打开日志'}}
+  finally{working=false}
+ }
+ async function main(){
+  pin();
+  const allowed=location.origin==='https://1543839258luofangyue-glitch.github.io'&&location.pathname.startsWith('/journal-v3-start/');
+  if(!allowed||!isSecureContext||!crypto.subtle||window.top!==window.self){
+   login('请用手机自带浏览器打开原来的安全网址。');trigger.disabled=true;input.disabled=true;return
+  }
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+  trigger.addEventListener('click',submit);
+  input.addEventListener('input',()=>message(''));
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+  try{store=await openStore()}
+  catch{remember.checked=false;remember.disabled=true;login('浏览器限制了本地存储。请尽量使用普通窗口。');return}
+  try{
+   const keys=await storage('readonly',os=>os.getAllKeys());
+   for(const name of keys){
+    if(typeof name!=='string'||await signed(encoder.encode(name))!==TARGET)continue;
+    const access=await storage('readonly',os=>os.get(name));
+    if(!access?.key)continue;
+    const value=decoder.decode(await readSealed(access.key,access));
+    if(access.version===CHECKSUM&&access.local){
+     try{
+      const page=await prepare(await readSealed(access.key,access.local));
+      mount(page,'');return
+     }catch(e){if(done)throw e}
+    }
+    await enter(value,true);return
+   }
+   login('')
+  }catch(e){
+   if(!done)login(e instanceof Notice?errorText(e):'未能恢复这台设备的授权。请检查网络或重新填入密钥。')
+  }
+ }
+ main().catch(()=>{if(!done)login('请用 Safari 或 Chrome 的普通窗口重新打开。')})
+})();
+
+</script>
+</body>
+</html>
+
