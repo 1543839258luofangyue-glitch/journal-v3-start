@@ -1,5 +1,5 @@
 
-const VERSION='738968d72c5ee67fd4';
+const VERSION='a0a652b223ef99d59c';
 const PREFIX='journal-start-v3-shell-',CACHE=PREFIX+VERSION;
 const BASE=new URL('./',self.location.href);
 const LOCAL=['','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(path=>new URL(path,BASE).href);
