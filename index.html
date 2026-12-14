@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p2gP8DU2nefvnS7ew/FijFqFmSzIDxRT/xlf7BsCTJU=' 'sha256-6ZGo8UaFHwXoz4UBrzpUfWNnU1+iIQLFOrreeercnfE='; img-src 'self' data: blob:; style-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qZyCeLvqKGf93S2JgkFNMV2CaHxSFQSB6xO/1t1Nfhg=' 'sha256-hPahC63A1WmjzVMJZYv/8ZNFonTnP6ymY6342DeIPjo='; img-src 'self' data: blob:; style-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>交易日志 V3</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -105,7 +105,7 @@ input,button,a,summary{outline-offset:4px;outline-color:#68e5c4}
  'use strict';
  // The public site is an access screen only. No private HTML, secrets or records are bundled.
  const PLATFORM='https://api.github.com', HOLDER=319620277, PROJECT=1496418406;
- const FILE='05e0a90f206a9e935cfab962852d1a67ca518956', CHECKSUM='af776f981e7da59b8de78e4008683b783773ff4caaca9c5ced83c263be39ded4', TARGET='e6ae3426755ebc19c8e1f9fc602b0b5dfbd54bce6ac2c1826a3715e51ee3fe40';
+ const FILE='79f8914b21afd3f05f0ebb58d1cd6b57d7534228', CHECKSUM='4213fc0cf6966b07fd5022f0d06ff666925f3ff6dd706df3907737d29d4d319e', TARGET='e6ae3426755ebc19c8e1f9fc602b0b5dfbd54bce6ac2c1826a3715e51ee3fe40';
  const ui=id=>document.getElementById(id);
  const trigger=ui('unlock'),input=ui('secret'),remember=ui('keep'),alertBox=ui('why');
  const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
